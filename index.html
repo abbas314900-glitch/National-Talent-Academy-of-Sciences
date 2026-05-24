@@ -1,0 +1,275 @@
+<script>
+
+function addMessage(text, sender){
+
+    let messages = document.getElementById("messages");
+
+    let messageDiv = document.createElement("div");
+
+    messageDiv.classList.add("message");
+    messageDiv.classList.add(sender);
+
+    messageDiv.innerHTML = text;
+
+    messages.appendChild(messageDiv);
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function quickQuestion(question){
+
+    document.getElementById("userInput").value = question;
+    sendMessage();
+}
+
+function sendMessage(){
+
+    let inputField = document.getElementById("userInput");
+
+    let input = inputField.value.toLowerCase().trim();
+
+    if(input === ""){
+        return;
+    }
+
+    addMessage(input, "user");
+
+    let reply = "";
+
+    // OWNER
+
+    if(input.includes("owner") || input.includes("whose academy")){
+
+        reply = "National Talent Academy of Sciences is owned by Sir Allah Yar Sajid.";
+
+    }
+
+    // CLASSES
+
+    else if(input.includes("classes") || input.includes("which class")){
+
+        reply = "Classes available:<br><br>6th<br>7th<br>8th<br>9th<br>10th<br>1st Year<br>2nd Year";
+
+    }
+
+    // FEES
+
+    else if(input.includes("fee") || input.includes("fees")){
+
+        reply = `
+        Fee Structure:<br><br>
+
+        6th Class → 1200 PKR<br>
+        7th Class → 1200 PKR<br>
+        8th Class → 1500 PKR<br>
+        9th Class → 2200 PKR<br>
+        10th Class → 2200 PKR<br>
+        1st Year → 2500 PKR<br>
+        2nd Year → 2500 PKR
+        `;
+
+    }
+
+    // CONTACT
+
+    else if(input.includes("contact") || input.includes("number") || input.includes("phone")){
+
+        reply = "Owner Contact Number:<br><br>+92 300 7308185";
+
+    }
+
+    // ADDRESS
+
+    else if(input.includes("address") || input.includes("location")){
+
+        reply = `
+        Academy Address:<br><br>
+
+        Near Maryam Nawaz Hospital,<br>
+        Building Oxford Grammar Public School,<br>
+        Tulamba
+        `;
+
+    }
+
+    // TIMINGS
+
+    else if(input.includes("timing") || input.includes("time")){
+
+        reply = `
+        Academy Timings<br><br>
+
+        From 22 May to 6 June:<br><br>
+
+        Girls Wing:<br>
+        3:00 PM - 6:30 PM<br><br>
+
+        Boys Wing:<br>
+        3:30 PM - 6:45 PM
+        `;
+
+    }
+
+    // SUBJECTS 6 7 8
+
+    else if(input.includes("6th") || input.includes("7th") || input.includes("8th")){
+
+        reply = `
+        Subjects for 6th, 7th & 8th:<br><br>
+
+        English<br>
+        Urdu<br>
+        Mathematics<br>
+        Science<br>
+        Islamiyat<br>
+        Urdu Writing
+        `;
+
+    }
+
+    // SUBJECTS 9 10
+
+    else if(input.includes("9th") || input.includes("10th")){
+
+        reply = `
+        Subjects for 9th & 10th:<br><br>
+
+        English<br>
+        Urdu<br>
+        Mathematics<br>
+        Physics<br>
+        Chemistry<br>
+        Biology / Computer / Arts
+        `;
+
+    }
+
+    // SUBJECTS 1ST 2ND YEAR
+
+    else if(input.includes("1st year") || input.includes("first year") || input.includes("2nd year") || input.includes("second year")){
+
+        reply = `
+        Subjects for 1st & 2nd Year:<br><br>
+
+        All subjects are available including:<br><br>
+
+        English<br>
+        Urdu<br>
+        Mathematics<br>
+        Physics<br>
+        Chemistry<br>
+        Biology<br>
+        Computer Science<br>
+        Arts Subjects
+        `;
+
+    }
+
+    // ADMISSION
+
+    else if(input.includes("admission")){
+
+        reply = `
+        Admissions are open for:<br><br>
+
+        6th<br>
+        7th<br>
+        8th<br>
+        9th<br>
+        10th<br>
+        1st Year<br>
+        2nd Year
+        `;
+// COMPUTER COURSE
+
+else if(input.includes("computer") || input.includes("course") || input.includes("computer course")){
+
+    reply = `
+    Computer Courses Available:<br><br>
+
+    Registration Fee → 3000 PKR<br>
+    Monthly Fee → 3000 PKR<br>
+    Total Duration → 3 Months<br>
+    Total Expenditure → 12000 PKR<br><br>
+
+    This computer course is also managed by
+    National Talent Academy of Sciences
+    and owned by Sir Allah Yar Sajid.
+    `;
+
+}
+    }
+
+    // NOTES
+
+    else if(input.includes("notes")){
+
+        reply = "Notes, tests and preparation material are available for all classes.";
+
+    }
+
+    // TESTS
+
+    else if(input.includes("test")){
+
+        reply = "Weekly and monthly tests are conducted for students.";
+
+    }
+
+    // HELLO
+
+    else if(input.includes("hello") || input.includes("hi") || input.includes("assalamualaikum")){
+
+        reply = "Walaikum Assalam 👋<br>Welcome to National Talent Academy of Sciences.";
+
+    }
+
+    // THANKS
+
+    else if(input.includes("thanks") || input.includes("thank you")){
+
+        reply = "You're welcome 😊";
+
+    }
+
+    // DEFAULT
+
+    else{
+
+        reply = `
+        Sorry, I could not understand your question.<br><br>
+
+        You can ask about:<br><br>
+
+        • Fees<br>
+        • Classes<br>
+        • Admissions<br>
+        • Timings<br>
+        • Subjects<br>
+        • Contact Number<br>
+        • Address
+        `;
+
+    }
+
+    setTimeout(() => {
+
+        addMessage(reply, "bot");
+
+    }, 500);
+
+    inputField.value = "";
+}
+
+document.getElementById("userInput")
+.addEventListener("keypress", function(event){
+
+    if(event.key === "Enter"){
+
+        sendMessage();
+
+    }
+
+});
+
+</script>
